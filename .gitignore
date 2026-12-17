@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Phone-number build: never commit these
+tools/contact.local.txt
+*.local.txt
+*_with-phone.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Word lock files
+~$*

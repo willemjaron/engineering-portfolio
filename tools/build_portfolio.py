@@ -12,7 +12,12 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image
 
-ROOT = "/Users/willjaron/Desktop/Georgia Tech School Work/Engineering Portfolio"
+# This repo's root folder (the parent of tools/).
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# The two studies live in their own repos. Clone them next to this one, or
+# point PORTFOLIO_PROJECTS at the folder that holds them.
+PROJECTS = os.environ.get("PORTFOLIO_PROJECTS", os.path.dirname(ROOT))
 
 # The repository is public, so the default build carries email and website
 # only -- a phone number in a committed file gets scraped. Build the
@@ -34,8 +39,8 @@ if "--with-phone" in sys.argv and not PHONE:
              "tools/contact.local.txt or set PORTFOLIO_PHONE")
 
 if INCLUDE_PHONE:
-    OUT = ("/Users/willjaron/Desktop/Georgia Tech School Work/"
-           "Willem_Jaron_Engineering_Portfolio_2026_with-phone.docx")
+    OUT = os.path.join(os.path.dirname(ROOT),
+                       "Willem_Jaron_Engineering_Portfolio_2026_with-phone.docx")
 else:
     OUT = os.path.join(ROOT, "Willem_Jaron_Engineering_Portfolio_2026.docx")
 
@@ -256,8 +261,8 @@ para(doc,
 # ========================= EDUCATION ==================================
 section_heading(doc, "Education")
 results_table(doc, [
-    ["Georgia Institute of Technology", "B.S. Mechanical Engineering", "Expected 2027", "GPA 3.26"],
-    ["Oglethorpe University", "B.S. Physics", "May 2025", "GPA 3.30"],
+    ["Georgia Institute of Technology", "B.S. Mechanical Engineering", "Expected Dec 2027", "GPA 3.26"],
+    ["Oglethorpe University", "B.S. Physics", "Expected Dec 2027", "GPA 3.30"],
 ], col_widths=[2.5, 2.2, 1.2, 1.0])
 
 # ===================== FEATURED PROJECT 1 =============================
@@ -314,13 +319,13 @@ results_table(doc, [
     ["Annular momentum closure", "PASS", "max residual 2.0 × 10⁻⁶"],
 ], col_widths=[3.3, 0.7, 2.9], header=["Test", "Result", "Measured"])
 
-add_image(doc, os.path.join(ROOT, "hydro-turbine-bem/figures/02_performance_map.png"),
+add_image(doc, os.path.join(PROJECTS, "hydro-turbine-bem/figures/02_performance_map.png"),
           width_in=CONTENT_WIDTH,
           caption="Cₚ(λ, β) performance surface and Cₚ–λ characteristic, "
                   "plotted against the Betz limit. This map — not a velocity sweep — is what a "
                   "controls engineer needs to fix the operating line.")
 
-add_image(doc, os.path.join(ROOT, "hydro-turbine-bem/figures/04_power_curve.png"),
+add_image(doc, os.path.join(PROJECTS, "hydro-turbine-bem/figures/04_power_curve.png"),
           width_in=5.9,
           caption="Controlled power curve with regions shaded, operating Cₚ, the rpm and pitch "
                   "schedule, and the thrust envelope that sizes the mooring.")
@@ -382,7 +387,7 @@ para(doc,
      "tension a string at all.",
      size=9.5, space_after=5)
 
-add_image(doc, os.path.join(ROOT, "string-density-metrology/figures/03_method_comparison.png"),
+add_image(doc, os.path.join(PROJECTS, "string-density-metrology/figures/03_method_comparison.png"),
           width_in=CONTENT_WIDTH,
           caption="Both methods with expanded uncertainties on a log scale, and the Eₙ "
                   "agreement test. Percent difference cannot say whether a gap is meaningful; Eₙ can.")
@@ -454,7 +459,7 @@ para(doc,
      "typed by hand. Neither requires an add-on toolbox: the two Statistics Toolbox "
      "functions the analysis would otherwise need are implemented from scratch so the "
      "studies reproduce on a bare MATLAB install. Full source, figures, and engineering "
-     "reports available on request.",
+     "reports: github.com/willemjaron.",
      size=9.5, space_after=2)
 
 doc.save(OUT)
